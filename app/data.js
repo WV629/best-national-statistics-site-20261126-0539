@@ -1,161 +1,100 @@
-// The recipes. Each has a slug (its address), a title, the minutes it takes, how many it serves, some tags, a short
-// introduction, its ingredients and its steps.
+// data.js — the atlas itself: every country, every indicator, and the
+// helpers the views use to read them. All figures are the 2024 values
+// from data-a/b/c.js unless a view asks for a series year.
+import { COUNTRIES_A } from './data-a.js';
+import { COUNTRIES_B } from './data-b.js';
+import { COUNTRIES_C } from './data-c.js';
 
-export const recipes = [
-  {
-    slug: 'lemon-chickpea-pasta',
-    title: 'Lemon chickpea pasta',
-    minutes: 25,
-    serves: 4,
-    tags: ['vegetarian', 'pantry'],
-    intro: 'Crisp chickpeas, lemon and parsley tossed through short pasta. Most of it comes from the cupboard.',
-    ingredients: [
-      '400 g short pasta, such as orecchiette or shells',
-      '1 tin (400 g) chickpeas, drained and patted dry',
-      '4 tbsp olive oil',
-      '3 garlic cloves, sliced',
-      '1/2 tsp chilli flakes',
-      'Zest and juice of 1 lemon',
-      '40 g parmesan, finely grated',
-      'A handful of parsley, chopped',
-      'Salt and black pepper',
-    ],
-    steps: [
-      'Cook the pasta in well-salted boiling water until just tender. Keep a mugful of the cooking water, then drain.',
-      'While it cooks, fry the chickpeas in the oil over a medium-high heat for 8 to 10 minutes, until golden and crisp.',
-      'Add the garlic and chilli and cook for a minute more, until the garlic smells sweet but has not browned.',
-      'Tip in the pasta with the lemon zest, lemon juice, parmesan and a splash of the cooking water. Toss until glossy.',
-      'Season, stir through the parsley and serve straight away.',
-    ],
-  },
-  {
-    slug: 'sheet-pan-chicken',
-    title: 'Sheet-pan chicken with potatoes and green beans',
-    minutes: 50,
-    serves: 4,
-    tags: ['one tray', 'family'],
-    intro: 'Everything roasts on one tray, and the chicken fat crisps the potatoes underneath.',
-    ingredients: [
-      '8 bone-in chicken thighs, skin on',
-      '800 g small potatoes, halved',
-      '250 g green beans, trimmed',
-      '1 red onion, cut into wedges',
-      '3 tbsp olive oil',
-      '2 tsp smoked paprika',
-      '1 tsp dried oregano',
-      '1 lemon, quartered',
-      'Salt and black pepper',
-    ],
-    steps: [
-      'Heat the oven to 220 °C (200 °C fan).',
-      'Toss the potatoes and onion with 2 tbsp of the oil, salt and pepper on a large tray.',
-      'Rub the chicken with the rest of the oil, the paprika, oregano and salt, and sit it skin side up on the potatoes.',
-      'Roast for 30 minutes. Add the green beans and lemon around the chicken and roast for 12 to 15 minutes more.',
-      'Check the chicken is cooked through, squeeze the roasted lemon over everything and serve.',
-    ],
-  },
-  {
-    slug: 'black-bean-tacos',
-    title: 'Black bean tacos with quick pickled onions',
-    minutes: 30,
-    serves: 4,
-    tags: ['vegetarian', 'quick'],
-    intro: 'Smoky beans, a fast pink pickle and whatever crunchy things are in the fridge.',
-    ingredients: [
-      '1 red onion, thinly sliced',
-      '120 ml cider vinegar',
-      '1 tsp sugar',
-      '2 tins (400 g each) black beans, drained',
-      '1 tbsp olive oil',
-      '1 tsp ground cumin',
-      '1 tsp chipotle paste',
-      '12 small corn tortillas',
-      '1 avocado, sliced',
-      'Sour cream, lime wedges and coriander to serve',
-    ],
-    steps: [
-      'Put the onion in a jar with the vinegar, sugar and a big pinch of salt. Shake and leave for 20 minutes.',
-      'Warm the oil in a pan, add the cumin for 30 seconds, then the beans, chipotle and a splash of water.',
-      'Simmer for 5 minutes, crushing about half the beans with a fork.',
-      'Warm the tortillas in a dry pan for 30 seconds a side.',
-      'Fill with the beans, avocado, pickled onions, sour cream and coriander, and serve with lime.',
-    ],
-  },
-  {
-    slug: 'miso-salmon',
-    title: 'Miso salmon with rice and cucumber',
-    minutes: 25,
-    serves: 2,
-    tags: ['fish', 'quick'],
-    intro: 'A sweet, salty glaze that caramelises under the grill in under ten minutes.',
-    ingredients: [
-      '2 salmon fillets',
-      '1 tbsp white miso',
-      '1 tbsp honey',
-      '1 tsp soy sauce',
-      '1 tsp rice vinegar, plus 1 tbsp for the cucumber',
-      '150 g rice',
-      '1/2 cucumber, thinly sliced',
-      '1 spring onion, sliced',
-      '1 tsp sesame seeds',
-    ],
-    steps: [
-      'Rinse the rice and cook it with 300 ml water in a covered pan for 12 minutes, then rest it off the heat for 5.',
-      'Mix the miso, honey, soy sauce and 1 tsp vinegar, and spread it over the salmon.',
-      'Grill the salmon on a lined tray, close to a hot grill, for 7 to 9 minutes until glazed and just cooked.',
-      'Toss the cucumber with the rest of the vinegar and a pinch of salt.',
-      'Serve the salmon on the rice with the cucumber, spring onion and sesame seeds.',
-    ],
-  },
-  {
-    slug: 'tomato-egg-stir-fry',
-    title: 'Tomato and egg stir-fry',
-    minutes: 15,
-    serves: 2,
-    tags: ['vegetarian', 'quick'],
-    intro: 'Soft scrambled eggs in a sweet-sour tomato sauce. Serve it over plenty of rice.',
-    ingredients: [
-      '4 eggs',
-      '3 ripe tomatoes, cut into wedges',
-      '2 tbsp neutral oil',
-      '1 garlic clove, chopped',
-      '1 tbsp ketchup',
-      '1 tsp sugar',
-      '1 tsp soy sauce',
-      '2 spring onions, sliced',
-      'Cooked rice to serve',
-    ],
-    steps: [
-      'Beat the eggs with a pinch of salt.',
-      'Heat 1 tbsp oil in a wok until shimmering, pour in the eggs and stir gently until just set. Tip onto a plate.',
-      'Add the rest of the oil and the garlic, then the tomatoes. Cook for 3 minutes until they start to collapse.',
-      'Stir in the ketchup, sugar, soy sauce and 2 tbsp water, and simmer for a minute.',
-      'Return the eggs, fold through, scatter with spring onion and serve over rice.',
-    ],
-  },
-  {
-    slug: 'red-lentil-soup',
-    title: 'Red lentil soup',
-    minutes: 40,
-    serves: 6,
-    tags: ['vegan', 'freezes well'],
-    intro: 'A thick, golden soup with cumin and a squeeze of lemon. It keeps for days.',
-    ingredients: [
-      '2 tbsp olive oil',
-      '1 onion, chopped',
-      '2 carrots, chopped',
-      '2 garlic cloves, chopped',
-      '2 tsp ground cumin',
-      '1 tsp ground turmeric',
-      '300 g red lentils, rinsed',
-      '1.5 litres vegetable stock',
-      'Juice of 1 lemon',
-    ],
-    steps: [
-      'Soften the onion and carrots in the oil over a medium heat for 8 minutes.',
-      'Add the garlic, cumin and turmeric and stir for a minute.',
-      'Add the lentils and stock, bring to the boil and simmer for 20 minutes, until the lentils have fallen apart.',
-      'Blend until smooth, or leave it rough, and add the lemon juice and salt to taste.',
-    ],
-  },
+export const COUNTRIES = [...COUNTRIES_A, ...COUNTRIES_B, ...COUNTRIES_C];
+export const YEARS = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+export const LATEST_YEAR = 2024;
+
+export const REGIONS = [
+  'North America', 'South America', 'Western Europe', 'Northern Europe',
+  'Southern Europe', 'Central Europe', 'East Asia', 'South Asia',
+  'Southeast Asia', 'Western Asia', 'North Africa', 'West Africa', 'East Africa', 'Oceania',
 ];
+
+// One entry per indicator the atlas tracks. `key` is the field on a country
+// record; `series` names the 2015–2024 series when one exists; `format`
+// picks how values print; `higher` says whether a bigger number is better
+// (used only for the "leaders" lists, never for ranking a country).
+export const INDICATORS = [
+  { key: 'pop', label: 'Population', unit: 'million people', short: 'Population', format: 'millions', series: 'popSeries', higher: null, about: 'People living in the country at mid-year, UN World Population Prospects 2024.' },
+  { key: 'gdp', label: 'Gross domestic product', unit: 'US$ billion', short: 'GDP', format: 'billions', series: null, higher: null, about: 'The market value of all goods and services produced in a year, in current US dollars. IMF World Economic Outlook, October 2025.' },
+  { key: 'gdppc', label: 'GDP per capita', unit: 'US$', short: 'GDP per capita', format: 'dollars', series: 'gdppcSeries', higher: true, about: 'GDP divided by population — the roughest single measure of average income. IMF World Economic Outlook, October 2025.' },
+  { key: 'life', label: 'Life expectancy at birth', unit: 'years', short: 'Life expectancy', format: 'years', series: 'lifeSeries', higher: true, about: 'How long a newborn would live if today’s death rates held for their whole life. World Bank / UN World Population Prospects 2024.' },
+  { key: 'unemp', label: 'Unemployment rate', unit: '% of labour force', short: 'Unemployment', format: 'percent', series: 'unempSeries', higher: false, about: 'Share of the labour force without work but available for and seeking it. ILO modelled estimates, 2024. Nigeria’s series breaks in 2023: its statistics office changed method.' },
+  { key: 'infl', label: 'Inflation (consumer prices)', unit: '% per year', short: 'Inflation', format: 'percent', series: null, higher: false, about: 'Annual change in consumer prices. IMF World Economic Outlook, October 2025.' },
+  { key: 'co2', label: 'CO2 emissions per capita', unit: 'tonnes per person', short: 'CO2 per capita', format: 'tonnes', series: null, higher: false, about: 'Carbon dioxide from burning fossil fuels and making cement, per person. Global Carbon Budget / Our World in Data, 2023.' },
+  { key: 'internet', label: 'People using the internet', unit: '% of population', short: 'Internet users', format: 'percent', series: null, higher: true, about: 'Share of people who used the internet in the last three months. ITU / World Bank, 2023–24.' },
+  { key: 'medianAge', label: 'Median age', unit: 'years', short: 'Median age', format: 'years', series: null, higher: null, about: 'The age that splits the population in half — half older, half younger. UN World Population Prospects 2024.' },
+  { key: 'urban', label: 'Urban population', unit: '% of population', short: 'Urban share', format: 'percent', series: null, higher: null, about: 'Share of people living in urban areas, as each country defines them. UN World Urbanization Prospects.' },
+  { key: 'fertility', label: 'Fertility rate', unit: 'children per woman', short: 'Fertility', format: 'decimal', series: null, higher: null, about: 'Children the average woman would have over her lifetime at today’s birth rates. UN World Population Prospects 2024.' },
+  { key: 'hdi', label: 'Human Development Index', unit: '0–1 scale', short: 'HDI', format: 'hdi', series: null, higher: true, about: 'UNDP’s composite of health, schooling and income. Human Development Report 2023/24.' },
+];
+
+export function countryByCode(code) {
+  return COUNTRIES.find((c) => c.code === code) || null;
+}
+
+export function indicatorByKey(key) {
+  return INDICATORS.find((i) => i.key === key) || INDICATORS[0];
+}
+
+export function countriesByRegion(region) {
+  return COUNTRIES.filter((c) => c.region === region);
+}
+
+export function rankOf(code, key) {
+  const sorted = [...COUNTRIES].sort((a, b) => b[key] - a[key]);
+  return sorted.findIndex((c) => c.code === code) + 1;
+}
+
+export function leaders(key, n = 5, lowest = false) {
+  const sorted = [...COUNTRIES].sort((a, b) => (lowest ? a[key] - b[key] : b[key] - a[key]));
+  return sorted.slice(0, n);
+}
+
+export function worldTotal(key) {
+  return COUNTRIES.reduce((sum, c) => sum + (c[key] || 0), 0);
+}
+
+export function fmt(value, format) {
+  if (value == null || Number.isNaN(value)) return '—';
+  switch (format) {
+    case 'millions': return `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })}m`;
+    case 'billions': return `$${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}bn`;
+    case 'dollars': return `$${Math.round(value).toLocaleString('en-US')}`;
+    case 'years': return `${value.toFixed(1)} yrs`;
+    case 'percent': return `${value.toFixed(1)}%`;
+    case 'tonnes': return `${value.toFixed(1)} t`;
+    case 'decimal': return value.toFixed(1);
+    case 'hdi': return value.toFixed(3);
+    default: return String(value);
+  }
+}
+
+export function fmtFull(value, format) {
+  if (value == null || Number.isNaN(value)) return '—';
+  switch (format) {
+    case 'millions': return `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })} million`;
+    case 'billions': return `$${value.toLocaleString('en-US', { maximumFractionDigits: 0 })} billion`;
+    case 'dollars': return `$${Math.round(value).toLocaleString('en-US')}`;
+    case 'years': return `${value.toFixed(1)} years`;
+    case 'percent': return `${value.toFixed(1)}%`;
+    case 'tonnes': return `${value.toFixed(1)} tonnes`;
+    case 'decimal': return value.toFixed(1);
+    case 'hdi': return value.toFixed(3);
+    default: return String(value);
+  }
+}
+
+// Change between the first and last year of a series, in percent.
+export function seriesChange(series) {
+  if (!series || series.length < 2) return null;
+  const first = series[0];
+  const last = series[series.length - 1];
+  if (!first) return null;
+  return ((last - first) / first) * 100;
+}

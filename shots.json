@@ -1,5 +1,1 @@
-[
-  { "file": "1-recipes.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "2-recipe.jpg", "path": "#/recipe/lemon-chickpea-pasta", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "3-recipe-phone.jpg", "path": "#/recipe/black-bean-tacos", "viewport": { "width": 390, "height": 844 } }
-]
+[{"file":"1-home.jpg","path":"#/","viewport":{"height":800,"width":1280}},{"file":"2-country.jpg","path":"#/country/usa","viewport":{"height":800,"width":1280}},{"file":"3-compare.jpg","path":"#/compare/usa/chn/ind","viewport":{"height":800,"width":1280}},{"file":"4-country-phone.jpg","path":"#/country/jpn","viewport":{"height":844,"width":390}}]
