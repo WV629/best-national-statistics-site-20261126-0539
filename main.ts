@@ -1,3 +1,12 @@
+// Meridian — the national statistics atlas entry (Node 22, standard
+// library only). The program hands the site in: it copies app/ (the
+// site's own static files) and screenshots/ (real renders of the site
+// running) from beside this file to /output and writes
+// /output/dossier.json — the screenshots, the first load's files and
+// bytes, and the site's source — with the vendored make.fun library.
+// Leave vendor/makefun-frontend.ts as it is: the scorer requires
+// dossier.json to be byte for byte what its own copy writes.
+//
 // A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
 // static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
 // nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
