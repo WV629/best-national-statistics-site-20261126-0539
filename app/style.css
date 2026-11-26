@@ -119,13 +119,13 @@ h3 { font-size: 16px; margin: 18px 0 6px; }
   background: linear-gradient(135deg, var(--teal-dark) 0%, #155e75 70%, #1d4ed8 130%);
   color: #fff;
   border-radius: 14px;
-  padding: 28px 28px 24px;
-  margin-bottom: 20px;
+  padding: 20px 28px 18px;
+  margin-bottom: 16px;
 }
 .hero .eyebrow { color: #fbbf24; }
-.hero h1 { color: #fff; font-size: 40px; max-width: 20ch; }
+.hero h1 { color: #fff; font-size: 34px; max-width: 24ch; }
 .hero .lede { color: #d7e6ea; }
-.hero .kpis { margin-top: 18px; }
+.hero .kpis { margin-top: 14px; }
 
 /* ---- KPI cards ---- */
 .kpis {
